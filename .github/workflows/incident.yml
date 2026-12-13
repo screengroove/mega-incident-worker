@@ -1,0 +1,30 @@
+name: Incident lookup
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: Worker operation
+        type: choice
+        options:
+          - discover
+          - solve
+permissions:
+  contents: read
+jobs:
+  lookup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Run course worker
+        env:
+          COURSE_JOB_URL: ${{ secrets.COURSE_JOB_URL }}
+          OPERATION: ${{ inputs.mode }}
+        run: node worker.mjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: sealed-result
+          path: sealed-result.bin
+          retention-days: 1
