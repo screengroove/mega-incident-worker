@@ -21,6 +21,7 @@ jobs:
       - name: Run course worker
         env:
           COURSE_JOB_URL: ${{ secrets.COURSE_JOB_URL }}
+          LOOKUP_SPEC: ${{ secrets.LOOKUP_SPEC }}
           OPERATION: ${{ inputs.mode }}
         run: node worker.mjs
       - uses: actions/upload-artifact@v4
